@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../data/water_notifier.dart';
+import '../../daily_progress/data/daily_progress_notifier.dart';
 import 'widgets/water_progress_card.dart';
 import '../../../shared/widgets/section_header.dart';
 import '../../../core/theme/app_colors.dart';
@@ -24,17 +25,19 @@ class WaterScreen extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              WaterProgressCard(currentMl: total, goalMl: dailyWaterGoalMl),
+              WaterProgressCard(currentLiters: total, goalLiters: dailyWaterGoalLiters),
               const SizedBox(height: AppSpacing.xl),
               const SectionHeader(title: 'Quick Add'),
               const SizedBox(height: AppSpacing.md),
               Row(
-                children: [100, 250, 500].map((amount) {
+                children: [0.1, 0.25, 0.5].map((amount) {
                   return Expanded(
                     child: Padding(
                       padding: const EdgeInsets.only(right: AppSpacing.sm),
                       child: OutlinedButton(
-                        onPressed: () => ref.read(waterProvider.notifier).addWater(amount),
+                        onPressed: () => ref
+                            .read(dailyProgressProvider.notifier)
+                            .updateToday({'water_intake': total + amount}),
                         style: OutlinedButton.styleFrom(
                           padding: const EdgeInsets.symmetric(vertical: 16),
                           side: const BorderSide(color: AppColors.surfaceBorder),
@@ -46,7 +49,7 @@ class WaterScreen extends ConsumerWidget {
                           children: [
                             const Icon(Icons.water_drop_rounded, color: AppColors.water, size: 20),
                             const SizedBox(height: 4),
-                            Text('+$amount ml', style: AppTextStyles.body),
+                            Text('+${(amount * 1000).round()} ml', style: AppTextStyles.body),
                           ],
                         ),
                       ),

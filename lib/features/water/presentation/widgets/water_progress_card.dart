@@ -4,18 +4,18 @@ import '../../../../core/theme/app_text_styles.dart';
 import '../../../../core/theme/app_spacing.dart';
 
 class WaterProgressCard extends StatelessWidget {
-  final int currentMl;
-  final int goalMl;
+  final double currentLiters;
+  final double goalLiters;
 
   const WaterProgressCard({
     super.key,
-    required this.currentMl,
-    required this.goalMl,
+    required this.currentLiters,
+    required this.goalLiters,
   });
 
   @override
   Widget build(BuildContext context) {
-    final progress = (currentMl / goalMl).clamp(0.0, 1.0);
+    final progress = goalLiters == 0 ? 0.0 : (currentLiters / goalLiters).clamp(0.0, 1.0);
     final percent = (progress * 100).round();
 
     return Container(
@@ -52,7 +52,7 @@ class WaterProgressCard extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.lg),
           Text(
-            '$currentMl ml / $goalMl ml',
+            '${currentLiters.toStringAsFixed(2)} L / ${goalLiters.toStringAsFixed(1)} L',
             style: AppTextStyles.title,
           ),
         ],
