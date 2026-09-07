@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/router/app_shell.dart';
 import '../../../core/storage/token_storage.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../auth/presentation/login_screen.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -21,26 +22,17 @@ class _SplashScreenState extends State<SplashScreen> {
   Future<void> _checkAuthentication() async {
     final token = await TokenStorage.getToken();
 
-    print("========================================");
-    print("TOKEN ON SPLASH:");
-    print(token);
-    print("========================================");
-
     if (!mounted) return;
 
     if (token == null || token.isEmpty) {
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(
-          builder: (_) => const LoginScreen(),
-        ),
+        MaterialPageRoute(builder: (_) => const LoginScreen()),
       );
     } else {
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(
-          builder: (_) => const AppShell(),
-        ),
+        MaterialPageRoute(builder: (_) => const AppShell()),
       );
     }
   }
@@ -49,7 +41,7 @@ class _SplashScreenState extends State<SplashScreen> {
   Widget build(BuildContext context) {
     return const Scaffold(
       body: Center(
-        child: CircularProgressIndicator(),
+        child: Icon(Icons.trending_up_rounded, color: AppColors.primary, size: 48),
       ),
     );
   }
