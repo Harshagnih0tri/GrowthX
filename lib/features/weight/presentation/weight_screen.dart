@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../dashboard/presentation/widgets/summary_card.dart';
+import '../../daily_progress/data/daily_progress_notifier.dart';
 import '../data/weight_notifier.dart';
 import 'widgets/weight_entry_tile.dart';
 import '../../../shared/widgets/section_header.dart';
@@ -11,7 +12,7 @@ import '../../../core/theme/app_spacing.dart';
 class WeightScreen extends ConsumerWidget {
   const WeightScreen({super.key});
 
-  void _showAddWeightDialog(BuildContext context, WidgetRef ref) {
+  void _showLogWeightDialog(BuildContext context, WidgetRef ref) {
     final weightController = TextEditingController();
 
     showDialog(
@@ -31,11 +32,11 @@ class WeightScreen extends ConsumerWidget {
               onPressed: () {
                 final weight = double.tryParse(weightController.text.trim());
                 if (weight != null && weight > 0) {
-                  ref.read(weightProvider.notifier).addEntry(weight);
+                  ref.read(dailyProgressProvider.notifier).updateToday({'weight': weight});
                   Navigator.pop(context);
                 }
               },
-              child: const Text('Add'),
+              child: const Text('Save'),
             ),
           ],
         );
@@ -45,7 +46,7 @@ class WeightScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final entries = ref.watch(weightProvider);
+    final history = ref.watch(weightHistoryProvider);
     final latest = ref.watch(latestWeightProvider);
     final change = ref.watch(weightChangeProvider);
 
@@ -59,7 +60,7 @@ class WeightScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Weight')),
       floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => _showAddWeightDialog(context, ref),
+        onPressed: () => _showLogWeightDialog(context, ref),
         icon: const Icon(Icons.add),
         label: const Text('Log Weight'),
       ),
@@ -97,18 +98,18 @@ class WeightScreen extends ConsumerWidget {
               const SizedBox(height: AppSpacing.xl),
               const SectionHeader(title: 'History'),
               const SizedBox(height: AppSpacing.md),
-              if (entries.isEmpty)
+              if (history.isEmpty)
                 const EmptyState(
                   icon: Icons.monitor_weight_outlined,
                   title: 'No entries yet',
                   subtitle: 'Tap "Log Weight" to start tracking',
                 )
               else
-                for (final entry in entries)
+                for (final day in history)
                   WeightEntryTile(
-                    weight: '${entry.weightKg.toStringAsFixed(1)} kg',
-                    date: '${entry.date.day}/${entry.date.month}/${entry.date.year}',
-                    onDelete: () => ref.read(weightProvider.notifier).deleteEntry(entry.id!),
+                    weight: '${day.weight.toStringAsFixed(1)} kg',
+                    date:
+                        '${day.progressDate.day}/${day.progressDate.month}/${day.progressDate.year}',
                   ),
             ],
           ),
