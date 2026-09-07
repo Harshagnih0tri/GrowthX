@@ -1,49 +1,42 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../dashboard/presentation/widgets/summary_card.dart';
+import '../../daily_progress/data/daily_progress_notifier.dart';
 import '../data/study_notifier.dart';
 import 'widgets/study_session_tile.dart';
 import '../../../shared/widgets/section_header.dart';
 import '../../../shared/widgets/empty_state.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../core/state/async_state.dart';
 
 class StudyScreen extends ConsumerWidget {
   const StudyScreen({super.key});
 
-  void _showAddSessionDialog(BuildContext context, WidgetRef ref) {
-    final subjectController = TextEditingController();
+  void _showAddMinutesDialog(BuildContext context, WidgetRef ref, double currentHours) {
     final durationController = TextEditingController();
 
     showDialog(
       context: context,
       builder: (context) {
         return AlertDialog(
-          title: const Text('Add Study Session'),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              TextField(
-                controller: subjectController,
-                autofocus: true,
-                decoration: const InputDecoration(labelText: 'Subject'),
-              ),
-              const SizedBox(height: AppSpacing.md),
-              TextField(
-                controller: durationController,
-                keyboardType: TextInputType.number,
-                decoration: const InputDecoration(labelText: 'Duration (minutes)'),
-              ),
-            ],
+          title: const Text('Log Study Time'),
+          content: TextField(
+            controller: durationController,
+            autofocus: true,
+            keyboardType: TextInputType.number,
+            decoration: const InputDecoration(labelText: 'Duration (minutes)'),
           ),
           actions: [
             TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
             ElevatedButton(
               onPressed: () {
-                final subject = subjectController.text.trim();
-                final duration = int.tryParse(durationController.text.trim()) ?? 0;
-                if (subject.isNotEmpty && duration > 0) {
-                  ref.read(studyProvider.notifier).addSession(subject, duration);
+                final minutes = int.tryParse(durationController.text.trim()) ?? 0;
+                if (minutes > 0) {
+                  final updatedHours = currentHours + (minutes / 60);
+                  ref
+                      .read(dailyProgressProvider.notifier)
+                      .updateToday({'study_hours': updatedHours});
                   Navigator.pop(context);
                 }
               },
@@ -57,16 +50,17 @@ class StudyScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final sessions = ref.watch(studyProvider);
     final todayMinutes = ref.watch(todayStudyMinutesProvider);
-    final todaySubjects = ref.watch(todaySubjectsCountProvider);
+    final todayProgress = ref.watch(todayProgressProvider);
+    final history = ref.watch(dailyProgressProvider).dataOrNull ?? [];
+    final recentDays = history.where((d) => d.studyHours > 0).take(10).toList();
     final hours = (todayMinutes / 60).floor();
     final minutes = todayMinutes % 60;
 
     return Scaffold(
       appBar: AppBar(title: const Text('Study')),
       floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => _showAddSessionDialog(context, ref),
+        onPressed: () => _showAddMinutesDialog(context, ref, todayProgress?.studyHours ?? 0),
         icon: const Icon(Icons.add),
         label: const Text('Log Session'),
       ),
@@ -80,43 +74,28 @@ class StudyScreen extends ConsumerWidget {
             children: [
               const SectionHeader(title: 'Today'),
               const SizedBox(height: AppSpacing.md),
-              Row(
-                children: [
-                  Expanded(
-                    child: SummaryCard(
-                      icon: Icons.timer_rounded,
-                      title: 'Time studied',
-                      value: '${hours}h ${minutes}m',
-                      color: AppColors.study,
-                    ),
-                  ),
-                  const SizedBox(width: AppSpacing.md),
-                  Expanded(
-                    child: SummaryCard(
-                      icon: Icons.menu_book_rounded,
-                      title: 'Subjects',
-                      value: '$todaySubjects',
-                      color: AppColors.info,
-                    ),
-                  ),
-                ],
+              SummaryCard(
+                icon: Icons.timer_rounded,
+                title: 'Time studied',
+                value: '${hours}h ${minutes}m',
+                color: AppColors.study,
               ),
               const SizedBox(height: AppSpacing.xl),
-              const SectionHeader(title: 'Recent Sessions'),
+              const SectionHeader(title: 'Recent Days'),
               const SizedBox(height: AppSpacing.md),
-              if (sessions.isEmpty)
+              if (recentDays.isEmpty)
                 const EmptyState(
                   icon: Icons.menu_book_outlined,
-                  title: 'No sessions logged',
+                  title: 'No study time logged',
                   subtitle: 'Tap "Log Session" to record your study time',
                 )
               else
-                for (final session in sessions)
+                for (final day in recentDays)
                   StudySessionTile(
-                    subject: session.subject,
-                    duration: '${session.durationMinutes} min',
-                    time: '${session.date.day}/${session.date.month}/${session.date.year}',
-                    onDelete: () => ref.read(studyProvider.notifier).deleteSession(session.id!),
+                    subject: '${day.studyHours.toStringAsFixed(1)}h studied',
+                    duration: '${(day.studyHours * 60).round()} min',
+                    time:
+                        '${day.progressDate.day}/${day.progressDate.month}/${day.progressDate.year}',
                   ),
             ],
           ),
