@@ -3,6 +3,7 @@ import '../../features/dashboard/presentation/dashboard_screen.dart';
 import '../../features/study/presentation/study_screen.dart';
 import '../../features/habits/presentation/habits_screen.dart';
 import '../../features/gym/presentation/gym_screen.dart';
+import '../../features/assistant/presentation/chat_screen.dart';
 import '../../features/profile/presentation/profile_screen.dart';
 
 class AppShell extends StatefulWidget {
@@ -20,6 +21,7 @@ class _AppShellState extends State<AppShell> {
     StudyScreen(),
     HabitsScreen(),
     GymScreen(),
+    ChatScreen(),
     ProfileScreen(),
   ];
 
@@ -39,6 +41,7 @@ class _AppShellState extends State<AppShell> {
           NavigationDestination(icon: Icon(Icons.book), label: 'Study'),
           NavigationDestination(icon: Icon(Icons.check_circle), label: 'Habits'),
           NavigationDestination(icon: Icon(Icons.fitness_center), label: 'Gym'),
+          NavigationDestination(icon: Icon(Icons.auto_awesome), label: 'AI'),
           NavigationDestination(icon: Icon(Icons.person), label: 'Profile'),
         ],
       ),
