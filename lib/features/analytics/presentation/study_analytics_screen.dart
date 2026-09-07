@@ -16,8 +16,8 @@ class StudyAnalyticsScreen extends ConsumerWidget {
     final weeklyPoints = ref.watch(last7DaysStudyDataProvider);
     final weeklyTotal = ref.watch(weeklyStudyTotalProvider);
     final monthlyTotal = ref.watch(monthlyStudyTotalProvider);
-    final avgSession = ref.watch(averageSessionDurationProvider);
-    final topSubject = ref.watch(mostStudiedSubjectProvider);
+    final avgDaily = ref.watch(averageDailyStudyMinutesProvider);
+    final bestDay = ref.watch(bestStudyDayProvider);
 
     return Scaffold(
       appBar: AppBar(title: const Text('Study Analytics')),
@@ -62,14 +62,14 @@ class StudyAnalyticsScreen extends ConsumerWidget {
                     ),
                     MetricCard(
                       icon: Icons.timer_rounded,
-                      label: 'Avg Session',
-                      value: '${avgSession.toStringAsFixed(0)}m',
+                      label: 'Avg / Day',
+                      value: '${avgDaily.toStringAsFixed(0)}m',
                       color: AppColors.accent,
                     ),
                     MetricCard(
                       icon: Icons.emoji_events_rounded,
-                      label: 'Top Subject',
-                      value: topSubject,
+                      label: 'Best Day',
+                      value: bestDay,
                       color: AppColors.warning,
                     ),
                   ],

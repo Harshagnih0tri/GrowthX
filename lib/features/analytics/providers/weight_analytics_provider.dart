@@ -2,48 +2,51 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../weight/data/weight_notifier.dart';
 import '../data/chart_point.dart';
 
-final weightTrendDataProvider = Provider<List<ChartPoint>>((ref) {
-  final entries = ref.watch(weightProvider);
-  if (entries.isEmpty) return [];
+/// Weight trend/change analytics, derived from the shared daily-progress
+/// history (one weight reading per day) via weightHistoryProvider,
+/// instead of a list of per-entry WeightEntry records.
 
-  // entries are ordered date DESC (newest first) — reverse for chronological chart order
-  final chronological = entries.reversed.toList();
+final weightTrendDataProvider = Provider<List<ChartPoint>>((ref) {
+  final history = ref.watch(weightHistoryProvider); // newest first
+  if (history.isEmpty) return [];
+
+  final chronological = history.reversed.toList();
   final recent = chronological.length > 10
       ? chronological.sublist(chronological.length - 10)
       : chronological;
 
   return recent.map((e) {
-    final label = '${e.date.day}/${e.date.month}';
-    return ChartPoint(label: label, value: e.weightKg);
+    final label = '${e.progressDate.day}/${e.progressDate.month}';
+    return ChartPoint(label: label, value: e.weight);
   }).toList();
 });
 
 final weeklyWeightChangeProvider = Provider<double?>((ref) {
-  final entries = ref.watch(weightProvider);
+  final history = ref.watch(weightHistoryProvider);
   final now = DateTime.now();
   final weekAgo = now.subtract(const Duration(days: 7));
 
-  final currentEntries = entries.where((e) => e.date.isAfter(weekAgo)).toList();
-  if (currentEntries.isEmpty || entries.isEmpty) return null;
+  final currentEntries = history.where((e) => e.progressDate.isAfter(weekAgo)).toList();
+  if (currentEntries.isEmpty || history.isEmpty) return null;
 
   final oldestThisWeek = currentEntries.last;
-  final latest = entries.first;
+  final latest = history.first;
   if (oldestThisWeek.id == latest.id) return null;
 
-  return latest.weightKg - oldestThisWeek.weightKg;
+  return latest.weight - oldestThisWeek.weight;
 });
 
 final monthlyWeightChangeProvider = Provider<double?>((ref) {
-  final entries = ref.watch(weightProvider);
+  final history = ref.watch(weightHistoryProvider);
   final now = DateTime.now();
   final monthAgo = DateTime(now.year, now.month - 1, now.day);
 
-  final currentEntries = entries.where((e) => e.date.isAfter(monthAgo)).toList();
-  if (currentEntries.isEmpty || entries.isEmpty) return null;
+  final currentEntries = history.where((e) => e.progressDate.isAfter(monthAgo)).toList();
+  if (currentEntries.isEmpty || history.isEmpty) return null;
 
   final oldestThisMonth = currentEntries.last;
-  final latest = entries.first;
+  final latest = history.first;
   if (oldestThisMonth.id == latest.id) return null;
 
-  return latest.weightKg - oldestThisMonth.weightKg;
+  return latest.weight - oldestThisMonth.weight;
 });
