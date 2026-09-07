@@ -25,6 +25,13 @@ class WaterProgressCard extends StatelessWidget {
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
         border: Border.all(color: AppColors.surfaceBorder, width: 1),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.water.withValues(alpha: 0.15),
+            blurRadius: 24,
+            offset: const Offset(0, 10),
+          ),
+        ],
       ),
       child: Column(
         children: [
@@ -37,6 +44,7 @@ class WaterProgressCard extends StatelessWidget {
                 child: CircularProgressIndicator(
                   value: progress,
                   strokeWidth: 10,
+                  strokeCap: StrokeCap.round,
                   backgroundColor: AppColors.surfaceBorder,
                   color: AppColors.water,
                 ),

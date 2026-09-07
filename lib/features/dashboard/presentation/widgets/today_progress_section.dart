@@ -55,6 +55,7 @@ class TodayProgressSection extends ConsumerWidget {
               title: 'Gym',
               value: gymStatus,
               color: AppColors.gym,
+              progress: gymStatus == 'Done' ? 1.0 : 0.0,
               onTap: () => _navigateTo(context, const GymScreen()),
             ),
             SummaryCard(
@@ -62,6 +63,7 @@ class TodayProgressSection extends ConsumerWidget {
               title: 'Water',
               value: '${waterLiters.toStringAsFixed(1)} L',
               color: AppColors.water,
+              progress: waterLiters / dailyWaterGoalLiters,
               onTap: () => _navigateTo(context, const WaterScreen()),
             ),
             SummaryCard(

@@ -7,6 +7,9 @@ import '../data/gym_notifier.dart';
 import '../../../shared/widgets/section_header.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../core/theme/app_text_styles.dart';
+
+const _weekdayLetters = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
 
 class GymScreen extends ConsumerWidget {
   const GymScreen({super.key});
@@ -16,6 +19,7 @@ class GymScreen extends ConsumerWidget {
     final status = ref.watch(todayWorkoutStatusProvider);
     final weekStrip = ref.watch(gymWeekStripProvider);
     final isDone = status == 'Done';
+    final today = DateTime.now();
 
     return Scaffold(
       appBar: AppBar(title: const Text('Gym')),
@@ -34,6 +38,7 @@ class GymScreen extends ConsumerWidget {
                 title: 'Status',
                 value: status,
                 color: AppColors.gym,
+                progress: isDone ? 1.0 : 0.0,
               ),
               const SizedBox(height: AppSpacing.lg),
               SizedBox(
@@ -49,27 +54,75 @@ class GymScreen extends ConsumerWidget {
               const SizedBox(height: AppSpacing.xl),
               const SectionHeader(title: 'Last 7 Days'),
               const SizedBox(height: AppSpacing.md),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  for (final done in weekStrip)
-                    Container(
-                      width: 32,
-                      height: 32,
-                      decoration: BoxDecoration(
-                        color: done ? AppColors.gym : AppColors.surfaceBorder,
-                        shape: BoxShape.circle,
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.symmetric(vertical: AppSpacing.lg, horizontal: AppSpacing.md),
+                decoration: BoxDecoration(
+                  color: AppColors.surface,
+                  borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+                  border: Border.all(color: AppColors.surfaceBorder, width: 1),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    for (int i = 0; i < weekStrip.length; i++)
+                      _DayIndicator(
+                        label: _weekdayLetters[today.subtract(Duration(days: weekStrip.length - 1 - i)).weekday - 1],
+                        done: weekStrip[i],
+                        isToday: i == weekStrip.length - 1,
                       ),
-                      child: done
-                          ? const Icon(Icons.check, color: Colors.white, size: 18)
-                          : null,
-                    ),
-                ],
+                  ],
+                ),
               ),
             ],
           ),
         ),
       ),
+    );
+  }
+}
+
+class _DayIndicator extends StatelessWidget {
+  final String label;
+  final bool done;
+  final bool isToday;
+
+  const _DayIndicator({required this.label, required this.done, required this.isToday});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Text(
+          label,
+          style: AppTextStyles.caption.copyWith(
+            color: isToday ? AppColors.gym : AppColors.textTertiary,
+            fontWeight: isToday ? FontWeight.w700 : FontWeight.w500,
+          ),
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        Container(
+          width: 32,
+          height: 32,
+          decoration: BoxDecoration(
+            color: done ? AppColors.gym : AppColors.surfaceBorder,
+            shape: BoxShape.circle,
+            boxShadow: done
+                ? [
+                    BoxShadow(
+                      color: AppColors.gym.withValues(alpha: 0.45),
+                      blurRadius: 10,
+                      offset: const Offset(0, 3),
+                    ),
+                  ]
+                : null,
+            border: isToday && !done ? Border.all(color: AppColors.gym, width: 1.5) : null,
+          ),
+          child: done
+              ? const Icon(Icons.check, color: Colors.white, size: 18)
+              : null,
+        ),
+      ],
     );
   }
 }
