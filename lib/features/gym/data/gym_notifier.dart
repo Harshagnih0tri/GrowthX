@@ -1,52 +1,32 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../domain/workout_model.dart';
-import 'gym_repository.dart';
 
-class GymNotifier extends StateNotifier<List<Workout>> {
-  final GymRepository _repository = GymRepository();
+import '../../../core/state/async_state.dart';
+import '../../daily_progress/data/daily_progress_notifier.dart';
+import '../../daily_progress/domain/daily_progress_model.dart';
 
-  GymNotifier() : super([]) {
-    _loadWorkouts();
-  }
-
-  Future<void> _loadWorkouts() async {
-    state = await _repository.getWorkouts();
-  }
-
-  Future<void> addWorkout(String exercise, int sets, int reps, int calories) async {
-    final workout = Workout(
-      exercise: exercise,
-      sets: sets,
-      reps: reps,
-      caloriesBurned: calories,
-      date: DateTime.now(),
-    );
-    await _repository.insertWorkout(workout);
-    await _loadWorkouts();
-  }
-
-  Future<void> deleteWorkout(int id) async {
-    await _repository.deleteWorkout(id);
-    await _loadWorkouts();
-  }
-}
-
-final gymProvider = StateNotifierProvider<GymNotifier, List<Workout>>(
-  (ref) => GymNotifier(),
-);
-
+/// Gym is now just today's `gym_completed` flag on the shared
+/// daily-progress row -- the backend has no per-workout data (no
+/// exercise name, sets, reps or calories), so there is nothing to list,
+/// only a done/not-done status per day.
 final todayWorkoutStatusProvider = Provider<String>((ref) {
-  final workouts = ref.watch(gymProvider);
-  final now = DateTime.now();
-  final didWorkoutToday = workouts.any((w) =>
-      w.date.year == now.year && w.date.month == now.month && w.date.day == now.day);
-  return didWorkoutToday ? 'Done' : 'Pending';
+  final today = ref.watch(todayProgressProvider);
+  return (today?.gymCompleted ?? false) ? 'Done' : 'Pending';
 });
 
-final todayCaloriesProvider = Provider<int>((ref) {
-  final workouts = ref.watch(gymProvider);
+/// Gym completion for the last 7 calendar days, oldest first.
+final gymWeekStripProvider = Provider<List<bool>>((ref) {
+  final entries = ref.watch(dailyProgressProvider).dataOrNull ?? <DailyProgress>[];
   final now = DateTime.now();
-  final todayWorkouts = workouts.where((w) =>
-      w.date.year == now.year && w.date.month == now.month && w.date.day == now.day);
-  return todayWorkouts.fold(0, (sum, w) => sum + w.caloriesBurned);
+  final today = DateTime(now.year, now.month, now.day);
+
+  return [
+    for (int i = 6; i >= 0; i--) _completedOn(entries, today.subtract(Duration(days: i))),
+  ];
 });
+
+bool _completedOn(List<DailyProgress> entries, DateTime day) {
+  for (final entry in entries) {
+    if (entry.isSameDate(day)) return entry.gymCompleted;
+  }
+  return false;
+}
