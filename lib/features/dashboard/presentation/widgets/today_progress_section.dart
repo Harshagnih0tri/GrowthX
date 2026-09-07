@@ -26,7 +26,7 @@ class TodayProgressSection extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final studyMinutes = ref.watch(todayStudyMinutesProvider);
     final gymStatus = ref.watch(todayWorkoutStatusProvider);
-    final waterMl = ref.watch(todayWaterTotalProvider);
+    final waterLiters = ref.watch(todayWaterTotalProvider);
     final latestWeight = ref.watch(latestWeightProvider);
 
     return Column(
@@ -60,7 +60,7 @@ class TodayProgressSection extends ConsumerWidget {
             SummaryCard(
               icon: Icons.water_drop_rounded,
               title: 'Water',
-              value: '${(waterMl / 1000).toStringAsFixed(1)} L',
+              value: '${waterLiters.toStringAsFixed(1)} L',
               color: AppColors.water,
               onTap: () => _navigateTo(context, const WaterScreen()),
             ),
