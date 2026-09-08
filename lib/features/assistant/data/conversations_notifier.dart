@@ -17,6 +17,6 @@ class ConversationsNotifier extends BaseNotifier<ConversationSummary> {
 }
 
 final conversationsProvider =
-    StateNotifierProvider<ConversationsNotifier, AsyncValue<List<ConversationSummary>>>(
+    StateNotifierProvider.autoDispose<ConversationsNotifier, AsyncValue<List<ConversationSummary>>>(
   (ref) => ConversationsNotifier(),
 );

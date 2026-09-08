@@ -29,7 +29,7 @@ class DocumentsNotifier extends BaseNotifier<AiDocument> {
 }
 
 final documentsProvider =
-    StateNotifierProvider<DocumentsNotifier, AsyncValue<List<AiDocument>>>(
+    StateNotifierProvider.autoDispose<DocumentsNotifier, AsyncValue<List<AiDocument>>>(
   (ref) => DocumentsNotifier(),
 );
 

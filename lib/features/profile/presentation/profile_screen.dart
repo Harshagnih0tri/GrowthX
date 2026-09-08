@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../analytics/presentation/analytics_screen.dart';
 import '../../auth/presentation/login_screen.dart';
 import '../../../core/storage/token_storage.dart';
@@ -6,12 +7,15 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../shared/widgets/app_background.dart';
+import '../data/profile_notifier.dart';
 
-class ProfileScreen extends StatelessWidget {
+class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final userAsync = ref.watch(currentUserProvider);
+
     return Scaffold(
       appBar: AppBar(title: const Text('Profile')),
       body: AppBackground(
@@ -40,9 +44,23 @@ class ProfileScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: AppSpacing.md),
-                const Text(
-                  'Harsh',
-                  style: AppTextStyles.headline,
+                userAsync.when(
+                  loading: () => const SizedBox(
+                    height: 24,
+                    width: 24,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  ),
+                  error: (error, stackTrace) => Text(
+                    'Could not load profile',
+                    style: AppTextStyles.headline.copyWith(color: AppColors.textSecondary),
+                  ),
+                  data: (user) => Column(
+                    children: [
+                      Text(user.name, style: AppTextStyles.headline),
+                      const SizedBox(height: 2),
+                      Text(user.email, style: AppTextStyles.bodyMuted),
+                    ],
+                  ),
                 ),
                 const SizedBox(height: AppSpacing.xxl),
 

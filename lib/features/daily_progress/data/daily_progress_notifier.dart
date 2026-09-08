@@ -39,7 +39,7 @@ class DailyProgressNotifier extends StateNotifier<AsyncValue<List<DailyProgress>
 }
 
 final dailyProgressProvider =
-    StateNotifierProvider<DailyProgressNotifier, AsyncValue<List<DailyProgress>>>(
+    StateNotifierProvider.autoDispose<DailyProgressNotifier, AsyncValue<List<DailyProgress>>>(
   (ref) => DailyProgressNotifier(),
 );
 
