@@ -1,5 +1,5 @@
 name: growthx
-description: "A new Flutter project."
+description: "GrowthX — a full-stack habit, study, gym, water, and weight tracker with an AI assistant."
 
 publish_to: 'none'
 
@@ -17,12 +17,6 @@ dependencies:
 
   # State Management
   flutter_riverpod: ^2.5.1
-
-  # Local Database
-  sqflite: ^2.3.3+1
-  sqflite_common_ffi: ^2.3.3
-  path: ^1.9.0
-  path_provider: ^2.1.4
 
   # Charts
   fl_chart: ^0.71.0

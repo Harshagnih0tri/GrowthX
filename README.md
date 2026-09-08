@@ -1,17 +1,59 @@
-# growthx
+# GrowthX
 
-A new Flutter project.
+A full-stack personal growth and habit-tracking app. This is the Flutter frontend — a habit tracker, study/gym/water/weight logger, analytics dashboard, and an AI assistant, all backed by a FastAPI + PostgreSQL API.
 
-## Getting Started
+**Live demo:** https://spiffy-semifreddo-62fb07.netlify.app/
+**Backend repo:** https://github.com/Harshagnih0tri/growthx-backend
 
-This project is a starting point for a Flutter application.
+## Features
 
-A few resources to get you started if this is your first Flutter project:
+- Habit tracking with daily/weekly/custom frequency and streaks
+- Study session logging
+- Gym workout tracking with a 7-day streak view
+- Water intake tracking against a daily goal
+- Weight tracking with history
+- Per-feature analytics plus an overall dashboard
+- AI assistant (Groq-powered chat) that can answer questions using documents you upload (RAG)
+- JWT-based authentication (register/login, persisted securely on-device)
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Tech stack
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- **Flutter** (Dart) — targets web and mobile from one codebase
+- **Riverpod** for state management
+- **Dio** for networking, with an auth interceptor that attaches the JWT to every request
+- **flutter_secure_storage** for token persistence
+- **fl_chart** for analytics charts
+- **file_picker** for document upload (AI assistant / RAG)
+
+## Architecture
+
+Feature-based Clean Architecture — each feature owns its own data, domain, and presentation layers:
+
+```
+lib/
+  core/         # theme, network client + interceptors, router, shared state
+  features/
+    <feature>/
+      data/         # repositories + Riverpod notifiers (talk to the API)
+      domain/       # models
+      presentation/ # screens + widgets
+  shared/       # widgets reused across features
+```
+
+State flows one way: a screen watches a Riverpod provider → the notifier calls a repository → the repository calls the FastAPI backend through a shared `Dio` client (`core/network/api_client.dart`) that auto-attaches the stored JWT.
+
+## Running locally
+
+1. Install dependencies:
+   ```bash
+   flutter pub get
+   ```
+2. Point the app at a backend in `lib/core/network/api_constants.dart` — it ships pointed at the live Render backend by default; swap the commented-out lines in that file for `localhost`/an emulator address to develop against a local backend instead.
+3. Run it:
+   ```bash
+   flutter run -d chrome   # or any connected device
+   ```
+
+## Deployment
+
+The web build is deployed on Netlify (`flutter build web --release`, then the `build/web` output is published). The API is deployed separately on Render — see [growthx-backend](https://github.com/Harshagnih0tri/growthx-backend).
