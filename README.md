@@ -1,8 +1,13 @@
 # GrowthX
 
+[![Live Demo](https://img.shields.io/badge/demo-live-4CAF50?style=flat-square&logo=netlify&logoColor=white)](https://growthxhabittracker.netlify.app/)
+[![Flutter](https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter&logoColor=white)](https://flutter.dev)
+[![Riverpod](https://img.shields.io/badge/state-Riverpod-1B2A4A?style=flat-square)](https://riverpod.dev)
+[![Backend](https://img.shields.io/badge/backend-FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)](https://github.com/Harshagnih0tri/growthx-backend)
+
 A full-stack personal growth and habit-tracking app. This is the Flutter frontend — a habit tracker, study/gym/water/weight logger, analytics dashboard, and an AI assistant, all backed by a FastAPI + PostgreSQL API.
 
-**Live demo:** https://spiffy-semifreddo-62fb07.netlify.app/
+**Live demo:** https://growthxhabittracker.netlify.app/
 **Backend repo:** https://github.com/Harshagnih0tri/growthx-backend
 
 ## Features
