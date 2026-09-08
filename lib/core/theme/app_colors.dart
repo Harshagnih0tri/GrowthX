@@ -36,4 +36,37 @@ class AppColors {
   // Utility
   static const Color divider = Color(0xFF27272E);
   static const Color shadow = Color(0x40000000);
+
+  // Decorative glow-blob colors used behind screens (AppBackground widget)
+  static const Color glowPurple = Color(0xFF7C6CFF);
+  static const Color glowCyan = Color(0xFF00E5C9);
+  static const Color glowPink = Color(0xFFFF5FA8);
+
+  /// A soft colored glow shadow for cards, badges and buttons.
+  static List<BoxShadow> glow(
+    Color color, {
+    double opacity = 0.35,
+    double blur = 24,
+    Offset offset = const Offset(0, 10),
+    double spread = -4,
+  }) {
+    return [
+      BoxShadow(
+        color: color.withValues(alpha: opacity),
+        blurRadius: blur,
+        offset: offset,
+        spreadRadius: spread,
+      ),
+    ];
+  }
+
+  /// A vivid top-left-to-bottom-right gradient built from one accent color,
+  /// used for icon badges and accent bars throughout the app.
+  static LinearGradient vividGradient(Color color) {
+    return LinearGradient(
+      begin: Alignment.topLeft,
+      end: Alignment.bottomRight,
+      colors: [color.withValues(alpha: 0.9), color.withValues(alpha: 0.45)],
+    );
+  }
 }

@@ -5,6 +5,7 @@ import '../../../core/router/app_shell.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_text_styles.dart';
+import '../../../shared/widgets/app_background.dart';
 import 'auth_provider.dart';
 import 'register_screen.dart';
 
@@ -66,7 +67,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     final isLoading = authState is AsyncLoading;
 
     return Scaffold(
-      body: SafeArea(
+      body: AppBackground(
+        child: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(AppSpacing.xl),
           child: Form(
@@ -78,13 +80,14 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
                 Center(
                   child: Container(
-                    width: 72,
-                    height: 72,
+                    width: 84,
+                    height: 84,
                     decoration: BoxDecoration(
-                      color: AppColors.primary.withValues(alpha: 0.15),
+                      gradient: AppColors.vividGradient(AppColors.primary),
                       shape: BoxShape.circle,
+                      boxShadow: AppColors.glow(AppColors.primary, opacity: 0.4, blur: 30),
                     ),
-                    child: const Icon(Icons.trending_up_rounded, color: AppColors.primary, size: 34),
+                    child: const Icon(Icons.trending_up_rounded, color: Colors.white, size: 38),
                   ),
                 ),
 
@@ -147,15 +150,23 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
                 const SizedBox(height: AppSpacing.xl),
 
-                ElevatedButton(
-                  onPressed: isLoading ? null : _login,
-                  child: isLoading
-                      ? const SizedBox(
-                          width: 22,
-                          height: 22,
-                          child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
-                        )
-                      : const Text('Log in'),
+                Container(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(12),
+                    boxShadow: isLoading
+                        ? null
+                        : AppColors.glow(AppColors.primary, opacity: 0.35, blur: 20),
+                  ),
+                  child: ElevatedButton(
+                    onPressed: isLoading ? null : _login,
+                    child: isLoading
+                        ? const SizedBox(
+                            width: 22,
+                            height: 22,
+                            child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                          )
+                        : const Text('Log in'),
+                  ),
                 ),
 
                 const SizedBox(height: AppSpacing.xl),
@@ -173,6 +184,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               ],
             ),
           ),
+        ),
         ),
       ),
     );

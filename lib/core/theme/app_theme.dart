@@ -72,11 +72,25 @@ class AppTheme {
         elevation: 2,
       ),
       navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: AppColors.surface,
-       indicatorColor: AppColors.primary.withValues(alpha: 0.2),
-        labelTextStyle: WidgetStateProperty.all(AppTextStyles.caption),
+        backgroundColor: Colors.transparent,
+        indicatorColor: AppColors.primary.withValues(alpha: 0.22),
+        labelTextStyle: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
+            return AppTextStyles.caption.copyWith(
+              color: AppColors.primary,
+              fontWeight: FontWeight.w700,
+            );
+          }
+          return AppTextStyles.caption;
+        }),
+        iconTheme: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
+            return const IconThemeData(color: AppColors.primary, size: 25);
+          }
+          return const IconThemeData(color: AppColors.textTertiary, size: 23);
+        }),
         elevation: 0,
-        height: 64,
+        height: 66,
       ),
       dividerTheme: const DividerThemeData(color: AppColors.divider, thickness: 1),
     );

@@ -46,6 +46,6 @@ class HabitNotifier extends StateNotifier<AsyncValue<List<Habit>>> {
   }
 }
 
-final habitProvider = StateNotifierProvider<HabitNotifier, AsyncValue<List<Habit>>>(
+final habitProvider = StateNotifierProvider.autoDispose<HabitNotifier, AsyncValue<List<Habit>>>(
   (ref) => HabitNotifier(),
 );

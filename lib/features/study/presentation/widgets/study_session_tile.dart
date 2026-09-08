@@ -26,13 +26,14 @@ class StudySessionTile extends StatelessWidget {
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
         border: Border.all(color: AppColors.surfaceBorder, width: 1),
+        boxShadow: AppColors.glow(AppColors.study, opacity: 0.1, blur: 16, offset: const Offset(0, 4)),
       ),
       child: Row(
         children: [
           Container(
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
-              color: AppColors.study.withValues(alpha: 0.15),
+              gradient: AppColors.vividGradient(AppColors.study).scale(0.2),
               borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
             ),
             child: const Icon(Icons.menu_book_rounded, color: AppColors.study, size: 20),

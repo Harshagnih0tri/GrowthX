@@ -35,47 +35,52 @@ class TodayProgressSection extends ConsumerWidget {
         const SectionHeader(title: "Today's Progress"),
         const SizedBox(height: 12),
 
-        GridView.count(
-          crossAxisCount: 2,
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          crossAxisSpacing: 10,
-          mainAxisSpacing: 10,
-          childAspectRatio: 2.2,
-          children: [
-            SummaryCard(
-              icon: Icons.menu_book_rounded,
-              title: 'Study',
-              value: '${studyMinutes}m',
-              color: AppColors.study,
-              onTap: () => _navigateTo(context, const StudyScreen()),
-            ),
-            SummaryCard(
-              icon: Icons.fitness_center_rounded,
-              title: 'Gym',
-              value: gymStatus,
-              color: AppColors.gym,
-              progress: gymStatus == 'Done' ? 1.0 : 0.0,
-              onTap: () => _navigateTo(context, const GymScreen()),
-            ),
-            SummaryCard(
-              icon: Icons.water_drop_rounded,
-              title: 'Water',
-              value: '${waterLiters.toStringAsFixed(1)} L',
-              color: AppColors.water,
-              progress: waterLiters / dailyWaterGoalLiters,
-              onTap: () => _navigateTo(context, const WaterScreen()),
-            ),
-            SummaryCard(
-              icon: Icons.monitor_weight_rounded,
-              title: 'Weight',
-              value: latestWeight == null
-                  ? '--'
-                  : '${latestWeight.toStringAsFixed(1)} kg',
-              color: AppColors.weight,
-              onTap: () => _navigateTo(context, const WeightScreen()),
-            ),
-          ],
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final wide = constraints.maxWidth > 640;
+            return GridView.count(
+              crossAxisCount: wide ? 4 : 2,
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              crossAxisSpacing: 10,
+              mainAxisSpacing: 10,
+              childAspectRatio: wide ? 1.75 : 2.5,
+              children: [
+                SummaryCard(
+                  icon: Icons.menu_book_rounded,
+                  title: 'Study',
+                  value: '${studyMinutes}m',
+                  color: AppColors.study,
+                  onTap: () => _navigateTo(context, const StudyScreen()),
+                ),
+                SummaryCard(
+                  icon: Icons.fitness_center_rounded,
+                  title: 'Gym',
+                  value: gymStatus,
+                  color: AppColors.gym,
+                  progress: gymStatus == 'Done' ? 1.0 : 0.0,
+                  onTap: () => _navigateTo(context, const GymScreen()),
+                ),
+                SummaryCard(
+                  icon: Icons.water_drop_rounded,
+                  title: 'Water',
+                  value: '${waterLiters.toStringAsFixed(1)} L',
+                  color: AppColors.water,
+                  progress: waterLiters / dailyWaterGoalLiters,
+                  onTap: () => _navigateTo(context, const WaterScreen()),
+                ),
+                SummaryCard(
+                  icon: Icons.monitor_weight_rounded,
+                  title: 'Weight',
+                  value: latestWeight == null
+                      ? '--'
+                      : '${latestWeight.toStringAsFixed(1)} kg',
+                  color: AppColors.weight,
+                  onTap: () => _navigateTo(context, const WeightScreen()),
+                ),
+              ],
+            );
+          },
         ),
       ],
     );

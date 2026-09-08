@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_text_styles.dart';
+import '../../../shared/widgets/app_background.dart';
 import '../data/chat_notifier.dart';
 import 'documents_screen.dart';
 import 'widgets/chat_bubble.dart';
@@ -88,30 +89,32 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
           ),
         ],
       ),
-      body: SafeArea(
-        child: Column(
-          children: [
-            Expanded(
-              child: chatState.isEmpty
-                  ? _EmptyChat(onSuggestionTap: _send)
-                  : ListView.builder(
-                      controller: _scrollController,
-                      padding: const EdgeInsets.all(AppSpacing.lg),
-                      itemCount: chatState.messages.length + (chatState.isSending ? 1 : 0),
-                      itemBuilder: (context, index) {
-                        if (index == chatState.messages.length) {
-                          return const TypingBubble();
-                        }
-                        return ChatBubble(message: chatState.messages[index]);
-                      },
-                    ),
-            ),
-            ChatInputBar(
-              controller: _controller,
-              isSending: chatState.isSending,
-              onSend: _send,
-            ),
-          ],
+      body: AppBackground(
+        child: SafeArea(
+          child: Column(
+            children: [
+              Expanded(
+                child: chatState.isEmpty
+                    ? _EmptyChat(onSuggestionTap: _send)
+                    : ListView.builder(
+                        controller: _scrollController,
+                        padding: const EdgeInsets.all(AppSpacing.lg),
+                        itemCount: chatState.messages.length + (chatState.isSending ? 1 : 0),
+                        itemBuilder: (context, index) {
+                          if (index == chatState.messages.length) {
+                            return const TypingBubble();
+                          }
+                          return ChatBubble(message: chatState.messages[index]);
+                        },
+                      ),
+              ),
+              ChatInputBar(
+                controller: _controller,
+                isSending: chatState.isSending,
+                onSend: _send,
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -132,13 +135,14 @@ class _EmptyChat extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Container(
-              width: 72,
-              height: 72,
+              width: 80,
+              height: 80,
               decoration: BoxDecoration(
-                color: AppColors.accent.withValues(alpha: 0.12),
+                gradient: AppColors.vividGradient(AppColors.accent),
                 shape: BoxShape.circle,
+                boxShadow: AppColors.glow(AppColors.accent, opacity: 0.4, blur: 30),
               ),
-              child: const Icon(Icons.auto_awesome, color: AppColors.accent, size: 32),
+              child: const Icon(Icons.auto_awesome, color: Colors.white, size: 34),
             ),
             const SizedBox(height: AppSpacing.lg),
             const Text('Ask your AI assistant', style: AppTextStyles.headline),
@@ -176,15 +180,21 @@ class _SuggestionChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: AppColors.surface,
-      borderRadius: BorderRadius.circular(AppSpacing.radiusFull),
-      child: InkWell(
+    return Container(
+      decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(AppSpacing.radiusFull),
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg, vertical: AppSpacing.sm + 2),
-          child: Text(label, style: AppTextStyles.bodyMuted),
+        boxShadow: AppColors.glow(AppColors.accent, opacity: 0.08, blur: 12, offset: const Offset(0, 3)),
+      ),
+      child: Material(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(AppSpacing.radiusFull),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(AppSpacing.radiusFull),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg, vertical: AppSpacing.sm + 2),
+            child: Text(label, style: AppTextStyles.bodyMuted),
+          ),
         ),
       ),
     );

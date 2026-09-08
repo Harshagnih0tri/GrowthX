@@ -25,19 +25,26 @@ class WaterProgressCard extends StatelessWidget {
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
         border: Border.all(color: AppColors.surfaceBorder, width: 1),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.water.withValues(alpha: 0.15),
-            blurRadius: 24,
-            offset: const Offset(0, 10),
-          ),
-        ],
+        boxShadow: AppColors.glow(AppColors.water, opacity: 0.2, blur: 30),
       ),
       child: Column(
         children: [
           Stack(
             alignment: Alignment.center,
             children: [
+              Container(
+                width: 168,
+                height: 168,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: RadialGradient(
+                    colors: [
+                      AppColors.water.withValues(alpha: 0.18),
+                      AppColors.water.withValues(alpha: 0),
+                    ],
+                  ),
+                ),
+              ),
               SizedBox(
                 width: 140,
                 height: 140,

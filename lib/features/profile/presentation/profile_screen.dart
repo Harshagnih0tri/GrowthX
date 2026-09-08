@@ -5,6 +5,7 @@ import '../../../core/storage/token_storage.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../shared/widgets/app_background.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -13,31 +14,37 @@ class ProfileScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Profile')),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(
-            AppSpacing.lg,
-            AppSpacing.xl,
-            AppSpacing.lg,
-            AppSpacing.xxl,
-          ),
-          child: Column(
-            children: [
-              const CircleAvatar(
-                radius: 40,
-                backgroundColor: AppColors.primary,
-                child: Icon(
-                  Icons.person,
-                  size: 40,
-                  color: Colors.white,
+      body: AppBackground(
+        child: SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.lg,
+              AppSpacing.xl,
+              AppSpacing.lg,
+              AppSpacing.xxl,
+            ),
+            child: Column(
+              children: [
+                Container(
+                  width: 88,
+                  height: 88,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    gradient: AppColors.vividGradient(AppColors.primary),
+                    boxShadow: AppColors.glow(AppColors.primary, opacity: 0.4, blur: 28),
+                  ),
+                  child: const Icon(
+                    Icons.person,
+                    size: 40,
+                    color: Colors.white,
+                  ),
                 ),
-              ),
-              const SizedBox(height: AppSpacing.md),
-              const Text(
-                'Harsh',
-                style: AppTextStyles.headline,
-              ),
-              const SizedBox(height: AppSpacing.xxl),
+                const SizedBox(height: AppSpacing.md),
+                const Text(
+                  'Harsh',
+                  style: AppTextStyles.headline,
+                ),
+                const SizedBox(height: AppSpacing.xxl),
 
               _ProfileMenuTile(
                 icon: Icons.bar_chart_rounded,
@@ -77,6 +84,7 @@ class ProfileScreen extends StatelessWidget {
             ],
           ),
         ),
+        ),
       ),
     );
   }
@@ -114,13 +122,14 @@ class _ProfileMenuTile extends StatelessWidget {
               color: AppColors.surfaceBorder,
               width: 1,
             ),
+            boxShadow: AppColors.glow(color, opacity: 0.1, blur: 16, offset: const Offset(0, 4)),
           ),
           child: Row(
             children: [
               Container(
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
-                  color: color.withValues(alpha: 0.15),
+                  gradient: AppColors.vividGradient(color).scale(0.2),
                   borderRadius: BorderRadius.circular(
                     AppSpacing.radiusSm,
                   ),

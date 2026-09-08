@@ -4,6 +4,7 @@ import '../../dashboard/presentation/widgets/habit_row.dart';
 import '../data/habit_notifier.dart';
 import '../../../shared/widgets/section_header.dart';
 import '../../../shared/widgets/empty_state.dart';
+import '../../../shared/widgets/app_background.dart';
 import '../../../core/theme/app_spacing.dart';
 
 class HabitsScreen extends ConsumerWidget {
@@ -95,7 +96,8 @@ class HabitsScreen extends ConsumerWidget {
         icon: const Icon(Icons.add),
         label: const Text('New Habit'),
       ),
-      body: SafeArea(
+      body: AppBackground(
+        child: SafeArea(
         child: habitsAsync.when(
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (error, stackTrace) => Center(
@@ -143,6 +145,7 @@ class HabitsScreen extends ConsumerWidget {
               ],
             ),
           ),
+        ),
         ),
       ),
     );

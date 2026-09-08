@@ -24,13 +24,14 @@ class WeightEntryTile extends StatelessWidget {
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
         border: Border.all(color: AppColors.surfaceBorder, width: 1),
+        boxShadow: AppColors.glow(AppColors.weight, opacity: 0.1, blur: 16, offset: const Offset(0, 4)),
       ),
       child: Row(
         children: [
           Container(
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
-              color: AppColors.weight.withValues(alpha: 0.15),
+              gradient: AppColors.vividGradient(AppColors.weight).scale(0.2),
               borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
             ),
             child: const Icon(Icons.monitor_weight_rounded, color: AppColors.weight, size: 20),

@@ -8,6 +8,7 @@ import '../../../shared/widgets/section_header.dart';
 import '../../../shared/widgets/empty_state.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../shared/widgets/app_background.dart';
 
 class WeightScreen extends ConsumerWidget {
   const WeightScreen({super.key});
@@ -64,54 +65,56 @@ class WeightScreen extends ConsumerWidget {
         icon: const Icon(Icons.add),
         label: const Text('Log Weight'),
       ),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(
-            AppSpacing.lg, AppSpacing.lg, AppSpacing.lg, AppSpacing.xxl,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const SectionHeader(title: 'Overview'),
-              const SizedBox(height: AppSpacing.md),
-              Row(
-                children: [
-                  Expanded(
-                    child: SummaryCard(
-                      icon: Icons.monitor_weight_rounded,
-                      title: 'Current',
-                      value: latest == null ? '--' : '${latest.toStringAsFixed(1)} kg',
-                      color: AppColors.weight,
+      body: AppBackground(
+        child: SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.lg, AppSpacing.lg, AppSpacing.lg, AppSpacing.xxl,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const SectionHeader(title: 'Overview'),
+                const SizedBox(height: AppSpacing.md),
+                Row(
+                  children: [
+                    Expanded(
+                      child: SummaryCard(
+                        icon: Icons.monitor_weight_rounded,
+                        title: 'Current',
+                        value: latest == null ? '--' : '${latest.toStringAsFixed(1)} kg',
+                        color: AppColors.weight,
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: AppSpacing.md),
-                  Expanded(
-                    child: SummaryCard(
-                      icon: Icons.trending_up_rounded,
-                      title: 'Change',
-                      value: changeText,
-                      color: changeColor,
+                    const SizedBox(width: AppSpacing.md),
+                    Expanded(
+                      child: SummaryCard(
+                        icon: Icons.trending_up_rounded,
+                        title: 'Change',
+                        value: changeText,
+                        color: changeColor,
+                      ),
                     ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: AppSpacing.xl),
-              const SectionHeader(title: 'History'),
-              const SizedBox(height: AppSpacing.md),
-              if (history.isEmpty)
-                const EmptyState(
-                  icon: Icons.monitor_weight_outlined,
-                  title: 'No entries yet',
-                  subtitle: 'Tap "Log Weight" to start tracking',
-                )
-              else
-                for (final day in history)
-                  WeightEntryTile(
-                    weight: '${day.weight.toStringAsFixed(1)} kg',
-                    date:
-                        '${day.progressDate.day}/${day.progressDate.month}/${day.progressDate.year}',
-                  ),
-            ],
+                  ],
+                ),
+                const SizedBox(height: AppSpacing.xl),
+                const SectionHeader(title: 'History'),
+                const SizedBox(height: AppSpacing.md),
+                if (history.isEmpty)
+                  const EmptyState(
+                    icon: Icons.monitor_weight_outlined,
+                    title: 'No entries yet',
+                    subtitle: 'Tap "Log Weight" to start tracking',
+                  )
+                else
+                  for (final day in history)
+                    WeightEntryTile(
+                      weight: '${day.weight.toStringAsFixed(1)} kg',
+                      date:
+                          '${day.progressDate.day}/${day.progressDate.month}/${day.progressDate.year}',
+                    ),
+              ],
+            ),
           ),
         ),
       ),

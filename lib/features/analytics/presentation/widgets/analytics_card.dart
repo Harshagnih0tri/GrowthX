@@ -17,6 +17,7 @@ class AnalyticsCard extends StatelessWidget {
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
         border: Border.all(color: AppColors.surfaceBorder, width: 1),
+        boxShadow: AppColors.glow(AppColors.primary, opacity: 0.08, blur: 18, offset: const Offset(0, 6)),
       ),
       child: child,
     );

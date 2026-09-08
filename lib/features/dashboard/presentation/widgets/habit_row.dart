@@ -29,15 +29,17 @@ class HabitRow extends StatelessWidget {
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
         border: Border.all(color: AppColors.surfaceBorder, width: 1),
+        boxShadow: AppColors.glow(AppColors.habit, opacity: 0.12, blur: 16, offset: const Offset(0, 4)),
       ),
       child: Row(
         children: [
           Container(
-            width: 8,
-            height: 8,
-            decoration: const BoxDecoration(
+            width: 10,
+            height: 10,
+            decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: AppColors.habit,
+              gradient: AppColors.vividGradient(AppColors.habit),
+              boxShadow: AppColors.glow(AppColors.habit, opacity: 0.55, blur: 8, offset: const Offset(0, 0), spread: 0),
             ),
           ),
           const SizedBox(width: AppSpacing.md),

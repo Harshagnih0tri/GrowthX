@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../core/router/app_shell.dart';
 import '../../../core/storage/token_storage.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../shared/widgets/app_background.dart';
 import '../../auth/presentation/login_screen.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -39,9 +40,20 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
-      body: Center(
-        child: Icon(Icons.trending_up_rounded, color: AppColors.primary, size: 48),
+    return Scaffold(
+      body: AppBackground(
+        child: Center(
+          child: Container(
+            width: 96,
+            height: 96,
+            decoration: BoxDecoration(
+              gradient: AppColors.vividGradient(AppColors.primary),
+              shape: BoxShape.circle,
+              boxShadow: AppColors.glow(AppColors.primary, opacity: 0.45, blur: 36),
+            ),
+            child: const Icon(Icons.trending_up_rounded, color: Colors.white, size: 44),
+          ),
+        ),
       ),
     );
   }

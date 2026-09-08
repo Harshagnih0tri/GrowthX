@@ -105,18 +105,24 @@ class _SendButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: enabled ? AppColors.primary : AppColors.surfaceElevated,
-      shape: const CircleBorder(),
-      child: InkWell(
-        customBorder: const CircleBorder(),
-        onTap: enabled ? onPressed : null,
-        child: Padding(
-          padding: const EdgeInsets.all(12),
-          child: Icon(
-            Icons.arrow_upward_rounded,
-            size: 20,
-            color: enabled ? Colors.white : AppColors.textTertiary,
+    return Container(
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        boxShadow: enabled ? AppColors.glow(AppColors.primary, opacity: 0.4, blur: 16, offset: const Offset(0, 3)) : null,
+      ),
+      child: Material(
+        color: enabled ? AppColors.primary : AppColors.surfaceElevated,
+        shape: const CircleBorder(),
+        child: InkWell(
+          customBorder: const CircleBorder(),
+          onTap: enabled ? onPressed : null,
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: Icon(
+              Icons.arrow_upward_rounded,
+              size: 20,
+              color: enabled ? Colors.white : AppColors.textTertiary,
+            ),
           ),
         ),
       ),

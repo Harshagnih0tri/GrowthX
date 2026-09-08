@@ -8,6 +8,7 @@ import '../../../shared/widgets/section_header.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_text_styles.dart';
+import '../../../shared/widgets/app_background.dart';
 
 const _weekdayLetters = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
 
@@ -23,58 +24,66 @@ class GymScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(title: const Text('Gym')),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(
-            AppSpacing.lg, AppSpacing.lg, AppSpacing.lg, AppSpacing.xxl,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const SectionHeader(title: 'Today'),
-              const SizedBox(height: AppSpacing.md),
-              SummaryCard(
-                icon: Icons.fitness_center_rounded,
-                title: 'Status',
-                value: status,
-                color: AppColors.gym,
-                progress: isDone ? 1.0 : 0.0,
-              ),
-              const SizedBox(height: AppSpacing.lg),
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton.icon(
-                  onPressed: () => ref
-                      .read(dailyProgressProvider.notifier)
-                      .updateToday({'gym_completed': !isDone}),
-                  icon: Icon(isDone ? Icons.undo_rounded : Icons.check_circle_rounded),
-                  label: Text(isDone ? 'Mark as not done' : "Mark today's workout done"),
+      body: AppBackground(
+        child: SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.lg, AppSpacing.lg, AppSpacing.lg, AppSpacing.xxl,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const SectionHeader(title: 'Today'),
+                const SizedBox(height: AppSpacing.md),
+                SummaryCard(
+                  icon: Icons.fitness_center_rounded,
+                  title: 'Status',
+                  value: status,
+                  color: AppColors.gym,
+                  progress: isDone ? 1.0 : 0.0,
                 ),
-              ),
-              const SizedBox(height: AppSpacing.xl),
-              const SectionHeader(title: 'Last 7 Days'),
-              const SizedBox(height: AppSpacing.md),
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.symmetric(vertical: AppSpacing.lg, horizontal: AppSpacing.md),
-                decoration: BoxDecoration(
-                  color: AppColors.surface,
-                  borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-                  border: Border.all(color: AppColors.surfaceBorder, width: 1),
+                const SizedBox(height: AppSpacing.lg),
+                Container(
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(12),
+                    boxShadow: AppColors.glow(AppColors.gym, opacity: 0.3, blur: 22),
+                  ),
+                  child: ElevatedButton.icon(
+                    onPressed: () => ref
+                        .read(dailyProgressProvider.notifier)
+                        .updateToday({'gym_completed': !isDone}),
+                    style: ElevatedButton.styleFrom(backgroundColor: AppColors.gym),
+                    icon: Icon(isDone ? Icons.undo_rounded : Icons.check_circle_rounded),
+                    label: Text(isDone ? 'Mark as not done' : "Mark today's workout done"),
+                  ),
                 ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    for (int i = 0; i < weekStrip.length; i++)
-                      _DayIndicator(
-                        label: _weekdayLetters[today.subtract(Duration(days: weekStrip.length - 1 - i)).weekday - 1],
-                        done: weekStrip[i],
-                        isToday: i == weekStrip.length - 1,
-                      ),
-                  ],
+                const SizedBox(height: AppSpacing.xl),
+                const SectionHeader(title: 'Last 7 Days'),
+                const SizedBox(height: AppSpacing.md),
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.symmetric(vertical: AppSpacing.lg, horizontal: AppSpacing.md),
+                  decoration: BoxDecoration(
+                    color: AppColors.surface,
+                    borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+                    border: Border.all(color: AppColors.surfaceBorder, width: 1),
+                    boxShadow: AppColors.glow(AppColors.gym, opacity: 0.1, blur: 20),
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      for (int i = 0; i < weekStrip.length; i++)
+                        _DayIndicator(
+                          label: _weekdayLetters[today.subtract(Duration(days: weekStrip.length - 1 - i)).weekday - 1],
+                          done: weekStrip[i],
+                          isToday: i == weekStrip.length - 1,
+                        ),
+                    ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

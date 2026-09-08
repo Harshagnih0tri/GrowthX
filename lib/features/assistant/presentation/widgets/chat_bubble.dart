@@ -21,13 +21,17 @@ class ChatBubble extends StatelessWidget {
         vertical: AppSpacing.sm + 2,
       ),
       decoration: BoxDecoration(
-        color: isUser ? AppColors.primary : AppColors.surface,
+        color: isUser ? null : AppColors.surface,
+        gradient: isUser ? AppColors.vividGradient(AppColors.primary) : null,
         borderRadius: BorderRadius.only(
           topLeft: const Radius.circular(AppSpacing.radiusMd),
           topRight: const Radius.circular(AppSpacing.radiusMd),
           bottomLeft: Radius.circular(isUser ? AppSpacing.radiusMd : 4),
           bottomRight: Radius.circular(isUser ? 4 : AppSpacing.radiusMd),
         ),
+        boxShadow: isUser
+            ? AppColors.glow(AppColors.primary, opacity: 0.25, blur: 16, offset: const Offset(0, 4))
+            : null,
       ),
       child: Text(
         message.content,
@@ -70,10 +74,11 @@ class _AssistantAvatar extends StatelessWidget {
       width: 28,
       height: 28,
       decoration: BoxDecoration(
-        color: AppColors.accent.withValues(alpha: 0.15),
+        gradient: AppColors.vividGradient(AppColors.accent),
         shape: BoxShape.circle,
+        boxShadow: AppColors.glow(AppColors.accent, opacity: 0.35, blur: 10, offset: const Offset(0, 2)),
       ),
-      child: const Icon(Icons.auto_awesome, size: 16, color: AppColors.accent),
+      child: const Icon(Icons.auto_awesome, size: 15, color: Colors.white),
     );
   }
 }

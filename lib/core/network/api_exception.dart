@@ -33,7 +33,6 @@ class ApiException {
         return "Response processing timed out.";
 
       case DioExceptionType.unknown:
-      default:
         return "Something went wrong. Please try again.";
     }
   }

@@ -7,6 +7,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../shared/widgets/empty_state.dart';
 import '../../../shared/widgets/section_header.dart';
+import '../../../shared/widgets/app_background.dart';
 import '../data/documents_notifier.dart';
 import '../domain/ai_document.dart';
 
@@ -60,7 +61,8 @@ class DocumentsScreen extends ConsumerWidget {
             : const Icon(Icons.upload_file_rounded),
         label: Text(isUploading ? 'Uploading...' : 'Upload'),
       ),
-      body: SafeArea(
+      body: AppBackground(
+        child: SafeArea(
         child: documentsAsync.when(
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (error, _) => Center(
@@ -108,6 +110,7 @@ class DocumentsScreen extends ConsumerWidget {
             ],
           ),
         ),
+        ),
       ),
     );
   }
@@ -126,6 +129,8 @@ class _DocumentTile extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+        border: Border.all(color: AppColors.surfaceBorder, width: 1),
+        boxShadow: AppColors.glow(AppColors.info, opacity: 0.08, blur: 14, offset: const Offset(0, 4)),
       ),
       child: Row(
         children: [
@@ -133,7 +138,7 @@ class _DocumentTile extends StatelessWidget {
             width: 40,
             height: 40,
             decoration: BoxDecoration(
-              color: AppColors.info.withValues(alpha: 0.15),
+              gradient: AppColors.vividGradient(AppColors.info).scale(0.2),
               borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
             ),
             child: const Icon(Icons.description_outlined, color: AppColors.info, size: 20),

@@ -9,6 +9,7 @@ import '../../../shared/widgets/empty_state.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/state/async_state.dart';
+import '../../../shared/widgets/app_background.dart';
 
 class StudyScreen extends ConsumerWidget {
   const StudyScreen({super.key});
@@ -64,40 +65,42 @@ class StudyScreen extends ConsumerWidget {
         icon: const Icon(Icons.add),
         label: const Text('Log Session'),
       ),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(
-            AppSpacing.lg, AppSpacing.lg, AppSpacing.lg, AppSpacing.xxl,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const SectionHeader(title: 'Today'),
-              const SizedBox(height: AppSpacing.md),
-              SummaryCard(
-                icon: Icons.timer_rounded,
-                title: 'Time studied',
-                value: '${hours}h ${minutes}m',
-                color: AppColors.study,
-              ),
-              const SizedBox(height: AppSpacing.xl),
-              const SectionHeader(title: 'Recent Days'),
-              const SizedBox(height: AppSpacing.md),
-              if (recentDays.isEmpty)
-                const EmptyState(
-                  icon: Icons.menu_book_outlined,
-                  title: 'No study time logged',
-                  subtitle: 'Tap "Log Session" to record your study time',
-                )
-              else
-                for (final day in recentDays)
-                  StudySessionTile(
-                    subject: '${day.studyHours.toStringAsFixed(1)}h studied',
-                    duration: '${(day.studyHours * 60).round()} min',
-                    time:
-                        '${day.progressDate.day}/${day.progressDate.month}/${day.progressDate.year}',
-                  ),
-            ],
+      body: AppBackground(
+        child: SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.lg, AppSpacing.lg, AppSpacing.lg, AppSpacing.xxl,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const SectionHeader(title: 'Today'),
+                const SizedBox(height: AppSpacing.md),
+                SummaryCard(
+                  icon: Icons.timer_rounded,
+                  title: 'Time studied',
+                  value: '${hours}h ${minutes}m',
+                  color: AppColors.study,
+                ),
+                const SizedBox(height: AppSpacing.xl),
+                const SectionHeader(title: 'Recent Days'),
+                const SizedBox(height: AppSpacing.md),
+                if (recentDays.isEmpty)
+                  const EmptyState(
+                    icon: Icons.menu_book_outlined,
+                    title: 'No study time logged',
+                    subtitle: 'Tap "Log Session" to record your study time',
+                  )
+                else
+                  for (final day in recentDays)
+                    StudySessionTile(
+                      subject: '${day.studyHours.toStringAsFixed(1)}h studied',
+                      duration: '${(day.studyHours * 60).round()} min',
+                      time:
+                          '${day.progressDate.day}/${day.progressDate.month}/${day.progressDate.year}',
+                    ),
+              ],
+            ),
           ),
         ),
       ),
