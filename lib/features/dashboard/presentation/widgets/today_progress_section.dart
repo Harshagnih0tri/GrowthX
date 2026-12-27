@@ -38,13 +38,16 @@ class TodayProgressSection extends ConsumerWidget {
         LayoutBuilder(
           builder: (context, constraints) {
             final wide = constraints.maxWidth > 640;
-            return GridView.count(
-              crossAxisCount: wide ? 4 : 2,
+            return GridView(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
-              crossAxisSpacing: 10,
-              mainAxisSpacing: 10,
-              childAspectRatio: wide ? 1.75 : 2.5,
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: wide ? 4 : 2,
+                crossAxisSpacing: 10,
+                mainAxisSpacing: 10,
+                // A fixed height, so cards do not grow tall on wide screens.
+                mainAxisExtent: 92,
+              ),
               children: [
                 SummaryCard(
                   icon: Icons.menu_book_rounded,
