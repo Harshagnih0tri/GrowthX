@@ -10,7 +10,10 @@ import 'auth_provider.dart';
 import 'register_screen.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
-  const LoginScreen({super.key});
+  /// Opens the demo right away, for links that end in ?demo=1.
+  final bool startDemo;
+
+  const LoginScreen({super.key, this.startDemo = false});
 
   @override
   ConsumerState<LoginScreen> createState() => _LoginScreenState();
@@ -23,6 +26,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   final _passwordController = TextEditingController();
 
   bool _obscurePassword = true;
+  bool _openingDemo = false;
 
   @override
   void dispose() {
@@ -31,14 +35,35 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     super.dispose();
   }
 
+  @override
+  void initState() {
+    super.initState();
+    if (widget.startDemo) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _startDemo());
+    }
+  }
+
   Future<void> _login() async {
     if (!_formKey.currentState!.validate()) return;
 
-    try {
-      await ref.read(authProvider.notifier).login(
+    await _enterApp(
+      () => ref.read(authProvider.notifier).login(
             email: _emailController.text.trim(),
             password: _passwordController.text.trim(),
-          );
+          ),
+    );
+  }
+
+  Future<void> _startDemo() async {
+    setState(() => _openingDemo = true);
+    await _enterApp(() => ref.read(authProvider.notifier).startDemo());
+    if (mounted) setState(() => _openingDemo = false);
+  }
+
+  /// Runs a sign-in and opens the app only if it worked.
+  Future<void> _enterApp(Future<void> Function() signIn) async {
+    try {
+      await signIn();
 
       if (!mounted) return;
 
@@ -107,7 +132,34 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   style: AppTextStyles.bodyMuted,
                 ),
 
-                const SizedBox(height: AppSpacing.xxl),
+                const SizedBox(height: AppSpacing.xl),
+
+                OutlinedButton.icon(
+                  onPressed: isLoading ? null : _startDemo,
+                  icon: const Icon(Icons.play_arrow_rounded),
+                  label: Text(
+                    _openingDemo ? 'Opening the demo...' : 'Try the demo, no sign-up',
+                  ),
+                  style: OutlinedButton.styleFrom(
+                    minimumSize: const Size.fromHeight(52),
+                    foregroundColor: Colors.white,
+                    side: const BorderSide(color: AppColors.primary, width: 1.5),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                ),
+
+                if (_openingDemo) ...[
+                  const SizedBox(height: AppSpacing.md),
+                  const Text(
+                    'The free server may need up to a minute to wake up.',
+                    textAlign: TextAlign.center,
+                    style: AppTextStyles.bodyMuted,
+                  ),
+                ],
+
+                const SizedBox(height: AppSpacing.xl),
 
                 TextFormField(
                   controller: _emailController,

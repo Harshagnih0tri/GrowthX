@@ -34,6 +34,21 @@ class AuthNotifier extends StateNotifier<AsyncValue<void>> {
       state = const AsyncData(null);
     } catch (e, st) {
       state = AsyncError(e, st);
+      // The screen needs to know, or it would open the app without a login.
+      rethrow;
+    }
+  }
+
+  Future<void> startDemo() async {
+    state = const AsyncLoading();
+
+    try {
+      await _repository.startDemo();
+
+      state = const AsyncData(null);
+    } catch (e, st) {
+      state = AsyncError(e, st);
+      rethrow;
     }
   }
 
@@ -56,6 +71,8 @@ class AuthNotifier extends StateNotifier<AsyncValue<void>> {
       state = const AsyncData(null);
     } catch (e, st) {
       state = AsyncError(e, st);
+      // The screen needs to know, or it would open the app without a login.
+      rethrow;
     }
   }
 }
