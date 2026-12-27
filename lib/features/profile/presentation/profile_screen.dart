@@ -85,7 +85,7 @@ class ProfileScreen extends ConsumerWidget {
                 title: 'Logout',
                 subtitle: 'Sign out of your account',
                 color: Colors.red,
-                onTap: Session.end,
+                onTap: Session.logOut,
               ),
             ],
           ),
