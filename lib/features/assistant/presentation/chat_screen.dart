@@ -13,7 +13,7 @@ import 'widgets/conversation_history_sheet.dart';
 
 const _suggestions = [
   'How am I doing this week?',
-  'Suggest a workout plan for me',
+  'What does my plan say about leg day?',
   'What should I focus on today?',
 ];
 
