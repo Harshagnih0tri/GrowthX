@@ -1,13 +1,18 @@
 # GrowthX
 
-[![Live Demo](https://img.shields.io/badge/demo-live-4CAF50?style=flat-square&logo=netlify&logoColor=white)](https://growthxhabittracker.netlify.app/)
+[![Live demo](https://img.shields.io/badge/demo-live-4CAF50?style=flat-square)](https://harshagnih0tri.github.io/GrowthX/?demo=1)
 [![Flutter](https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter&logoColor=white)](https://flutter.dev)
 [![Riverpod](https://img.shields.io/badge/state-Riverpod-1B2A4A?style=flat-square)](https://riverpod.dev)
 [![Backend](https://img.shields.io/badge/backend-FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)](https://github.com/Harshagnih0tri/growthx-backend)
 
 A full-stack personal growth and habit-tracking app. This is the Flutter frontend — a habit tracker, study/gym/water/weight logger, analytics dashboard, and an AI assistant, all backed by a FastAPI + PostgreSQL API.
 
-**Live demo:** https://growthxhabittracker.netlify.app/
+**[Try the demo](https://harshagnih0tri.github.io/GrowthX/?demo=1)**, no sign-up needed. The first load can take a minute, because the free server sleeps when idle.
+
+![Dashboard](docs/dashboard.jpg)
+
+![AI assistant answering from an uploaded plan](docs/assistant.jpg)
+
 **Backend repo:** https://github.com/Harshagnih0tri/growthx-backend
 
 ## Features
@@ -61,4 +66,4 @@ State flows one way: a screen watches a Riverpod provider → the notifier calls
 
 ## Deployment
 
-The web build is deployed on Netlify (`flutter build web --release`, then the `build/web` output is published). The API is deployed separately on Render — see [growthx-backend](https://github.com/Harshagnih0tri/growthx-backend).
+Every push to `main` runs the tests, builds the web app and publishes it to GitHub Pages (see `.github/workflows/web.yml`). The API is deployed separately on Render: [growthx-backend](https://github.com/Harshagnih0tri/growthx-backend).
