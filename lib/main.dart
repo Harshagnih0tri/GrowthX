@@ -1,13 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'core/state/session.dart';
 import 'core/theme/app_theme.dart';
 import 'features/splash/presentation/splash_screen.dart';
 
 void main() {
   runApp(
-    const ProviderScope(
-      child: GrowthXApp(),
+    ValueListenableBuilder<int>(
+      valueListenable: Session.version,
+      builder: (context, version, _) => ProviderScope(
+        key: ValueKey(version),
+        child: const GrowthXApp(),
+      ),
     ),
   );
 }
