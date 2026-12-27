@@ -9,8 +9,9 @@ class ApiClient {
   static final Dio dio = Dio(
     BaseOptions(
       baseUrl: ApiConstants.baseUrl,
-      connectTimeout: const Duration(seconds: 30),
-      receiveTimeout: const Duration(seconds: 30),
+      // The free server sleeps when idle and can take about a minute to wake up.
+      connectTimeout: const Duration(seconds: 90),
+      receiveTimeout: const Duration(seconds: 90),
       sendTimeout: const Duration(seconds: 30),
       headers: {
         "Content-Type": "application/json",
