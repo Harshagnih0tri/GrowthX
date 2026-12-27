@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../analytics/presentation/analytics_screen.dart';
-import '../../auth/presentation/login_screen.dart';
-import '../../../core/storage/token_storage.dart';
+import '../../../core/state/session.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/theme/app_spacing.dart';
@@ -86,18 +85,7 @@ class ProfileScreen extends ConsumerWidget {
                 title: 'Logout',
                 subtitle: 'Sign out of your account',
                 color: Colors.red,
-                onTap: () async {
-                  await TokenStorage.deleteToken();
-
-                  if (!context.mounted) return;
-
-                  Navigator.of(context).pushAndRemoveUntil(
-                    MaterialPageRoute(
-                      builder: (_) => const LoginScreen(),
-                    ),
-                    (route) => false,
-                  );
-                },
+                onTap: Session.end,
               ),
             ],
           ),
