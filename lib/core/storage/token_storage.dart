@@ -7,28 +7,10 @@ class TokenStorage {
 
   static const String _tokenKey = 'access_token';
 
-  static Future<void> saveToken(String token) async {
-    print("Saving Token...");
-    print(token);
+  static Future<void> saveToken(String token) =>
+      _storage.write(key: _tokenKey, value: token);
 
-    await _storage.write(key: _tokenKey, value: token);
+  static Future<String?> getToken() => _storage.read(key: _tokenKey);
 
-    final saved = await _storage.read(key: _tokenKey);
-
-    print("Saved Token:");
-    print(saved);
-  }
-
-  static Future<String?> getToken() async {
-    final token = await _storage.read(key: _tokenKey);
-
-    print("Reading Token:");
-    print(token);
-
-    return token;
-  }
-
-  static Future<void> deleteToken() async {
-    await _storage.delete(key: _tokenKey);
-  }
+  static Future<void> deleteToken() => _storage.delete(key: _tokenKey);
 }
