@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 
 import '../../../../core/network/api_client.dart';
+import '../../../../core/network/api_exception.dart';
 import '../../../../core/storage/token_storage.dart';
 import '../models/login_request.dart';
 import '../models/login_response.dart';
@@ -15,6 +16,19 @@ class AuthRepository {
         "/auth/login",
         data: request.toJson(),
       );
+
+      final loginResponse = LoginResponse.fromJson(response.data);
+      await TokenStorage.saveToken(loginResponse.accessToken);
+      return loginResponse;
+    } on DioException catch (e) {
+      throw Exception(_errorMessage(e));
+    }
+  }
+
+  /// Opens a temporary account with sample data, no sign-up needed.
+  Future<LoginResponse> startDemo() async {
+    try {
+      final response = await _dio.post("/auth/demo");
 
       final loginResponse = LoginResponse.fromJson(response.data);
       await TokenStorage.saveToken(loginResponse.accessToken);
@@ -55,6 +69,6 @@ class AuthRepository {
         }
       }
     }
-    return e.message ?? 'Unknown network error';
+    return ApiException.fromDio(e);
   }
 }
