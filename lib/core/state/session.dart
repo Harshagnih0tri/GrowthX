@@ -14,6 +14,15 @@ class Session {
 
   static bool _ending = false;
 
+  /// A ?demo=1 link opens the demo only once. Otherwise the demo would start
+  /// again right after logging out, because the link is still in the address.
+  static bool demoLinkUsed = false;
+
+  static Future<void> logOut() {
+    demoLinkUsed = true;
+    return end();
+  }
+
   static Future<void> end() async {
     // Several requests can fail with 401 at the same time. Only act once.
     if (_ending) return;
