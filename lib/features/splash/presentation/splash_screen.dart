@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/router/app_shell.dart';
+import '../../../core/state/session.dart';
 import '../../../core/storage/token_storage.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../shared/widgets/app_background.dart';
@@ -14,9 +15,6 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
-  // Used once, so logging out of the demo does not start it again.
-  static bool _demoLinkUsed = false;
-
   @override
   void initState() {
     super.initState();
@@ -30,8 +28,8 @@ class _SplashScreenState extends State<SplashScreen> {
 
     if (token == null || token.isEmpty) {
       final startDemo =
-          !_demoLinkUsed && Uri.base.queryParameters['demo'] == '1';
-      _demoLinkUsed = true;
+          !Session.demoLinkUsed && Uri.base.queryParameters['demo'] == '1';
+      Session.demoLinkUsed = true;
 
       Navigator.pushReplacement(
         context,
