@@ -15,7 +15,7 @@ class ChatBubble extends StatelessWidget {
     final isUser = message.isUser;
 
     final bubble = Container(
-      constraints: const BoxConstraints(maxWidth: 300),
+      constraints: const BoxConstraints(maxWidth: 520),
       padding: const EdgeInsets.symmetric(
         horizontal: AppSpacing.md,
         vertical: AppSpacing.sm + 2,
