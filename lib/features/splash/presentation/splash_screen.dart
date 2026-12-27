@@ -14,6 +14,9 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
+  // Used once, so logging out of the demo does not start it again.
+  static bool _demoLinkUsed = false;
+
   @override
   void initState() {
     super.initState();
@@ -26,9 +29,13 @@ class _SplashScreenState extends State<SplashScreen> {
     if (!mounted) return;
 
     if (token == null || token.isEmpty) {
+      final startDemo =
+          !_demoLinkUsed && Uri.base.queryParameters['demo'] == '1';
+      _demoLinkUsed = true;
+
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (_) => const LoginScreen()),
+        MaterialPageRoute(builder: (_) => LoginScreen(startDemo: startDemo)),
       );
     } else {
       Navigator.pushReplacement(
